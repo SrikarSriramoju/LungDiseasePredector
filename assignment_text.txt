@@ -1,0 +1,210 @@
+Deep Learning Assignment: Chest X-Ray Disease
+Classification
+Introduction
+Welcome to your Deep Learning assignment on Medical Image Classification. In this assignemnt, you will
+build a deep learning model capable of analyzing chest X-ray images and classifying them into one or more
+of 14 thoracic disease categories, or determining that no disease is present.
+This assignment uses a subset of one of the largest publicly available chest X-ray datasets, originally
+released by the National Institutes of Health (NIH) Clinical Center. Working with real-world medical imaging
+data presents unique challenges that you will learn to address.
+Dataset Overview
+Dataset Statistics
+Metric Value
+Total Images 14,999
+Unique Patients 3,923
+Image Format PNG
+Image Resolution 1024 x 1024 pixels
+View Types PA (Posterior-Anterior), AP (Anterior-Posterior)
+Patient Demographics
+Category Distribution
+Gender Male: 7,680 (51.2%) / Female: 7,319 (48.8%)
+Age Range 4 - 94 years
+Mean Age 48.5 years
+View Position PA: 9,882 (65.9%) / AP: 5,117 (34.1%)
+Disease Categories
+Your model should be able to classify images into the following 14 thoracic pathologies plus a "No Finding"
+category:
+The 14 Disease Classes
+# Disease Description Count in
+Dataset1 Atelectasis Partial or complete collapse of the lung or a section
+of the lung 1,350
+2Cardiomegaly Enlargement of the heart 396
+3 Effusion Fluid accumulation in the pleural cavity 1,382
+4Infiltration Substance denser than air (fluid, cells) in the lung
+parenchyma 2,260
+5Mass A lesion larger than 3 cm in diameter 470
+6Nodule A lesion smaller than 3 cm in diameter 666
+7Pneumonia Infection causing inflammation in the air sacs 184
+8Pneumothorax Collapsed lung due to air in the pleural space 670
+9Consolidation Region of lung tissue filled with liquid instead of air 557
+10 Edema Excess fluid in the lungs 196
+11 Emphysema Damage to the air sacs causing breathing difficulty 318
+12Fibrosis Scarring of lung tissue 379
+13 Pleural_Thickening Thickening of the pleural membrane 468
+14Hernia Protrusion of an organ through the diaphragm 46
+- No Finding None of the 14 disease patterns detected 8,753
+Understanding "No Finding"
+The label "No Finding" indicates that none of the 14 listed disease patterns were detected in the image.
+This does not necessarily mean the patient is completely healthy - it only means these specific 14 conditions
+were not identified by the NLP system that processed the radiology reports.
+Data Format and Structure
+Directory Structure
+assignment/
+├── images/                    # Folder containing all X-ray images
+│   ├── 00000001_000.png
+│   ├── 00000001_001.png
+│   └── ... (14,999 images)
+├── labels.csv                 # Metadata and labels for all images
+Labels File Format (labels.csv)
+The labels.csv  file contains the following columns:
+Column Description ExampleImage Index Filename of the image 00000001_000.png
+Finding Labels Disease label(s), pipe-separated for multi-
+label Cardiomegaly|Effusion
+Follow-up # Sequential number for follow-up visits 0, 1, 2, ...
+Patient ID Unique patient identifier 1, 2, 3, ...
+Patient Age Patient age in years 57
+Patient Sex Patient gender M or F
+View Position X-ray view type PA or AP
+OriginalImage[Width,Height]Original image dimensions 2682,2749
+OriginalImagePixelSpacing[x,y]Pixel spacing in mm 0.143,0.143
+Sample CSV Entry
+Image Index,Finding Labels,Follow-up #,Patient ID,Patient Age,Patient Sex,View 
+Position,...
+00000001_000.png,Cardiomegaly,0,1,57,M,PA,...
+00000001_001.png,Cardiomegaly|Emphysema,1,1,58,M,PA,...
+00000003_001.png,Hernia,0,3,74,F,PA,...
+Multi-Label Classification Challenge
+Understanding Multi-Label Data
+This is a multi-label classification problem, meaning each image can have:
+Zero disease labels ("No Finding")
+One disease label
+Multiple disease labels simultaneously
+Label Distribution in Your Dataset
+Labels per Image Number of Images Percentage
+1 label 12,739 84.9%
+2 labels 1,632 10.9%
+3 labels 455 3.0%
+4 labels 140 0.9%
+5 labels 31 0.2%
+6 labels 2 <0.1%Disease Co-occurrence
+Many thoracic diseases occur together. For example:
+Infiltration often co-occurs with Effusion and Atelectasis
+Cardiomegaly frequently appears with Effusion
+Emphysema may present alongside Pneumothorax
+Your model should be able to predict multiple conditions for a single image.
+Class Imbalance Challenge
+Notice the significant class imbalance in the dataset:
+No Finding      ████████████████████████████████████████  8,753 (58.4%)
+Infiltration    ██████████                                2,260 (15.1%)
+Effusion        ██████                                    1,382 (9.2%)
+Atelectasis     ██████                                    1,350 (9.0%)
+Pneumothorax    ███                                         670 (4.5%)
+Nodule          ███                                         666 (4.4%)
+Consolidation   ██                                          557 (3.7%)
+Mass            ██                                          470 (3.1%)
+Pleural_Thick.  ██                                          468 (3.1%)
+Cardiomegaly    ██                                          396 (2.6%)
+Fibrosis        ██                                          379 (2.5%)
+Emphysema       █                                           318 (2.1%)
+Edema           █                                           196 (1.3%)
+Pneumonia       █                                           184 (1.2%)
+Hernia          ▏                                            46 (0.3%)
+You will need to consider strategies to handle this imbalance, such as:
+Weighted loss functions
+Oversampling minority classes
+Data augmentation
+Focal loss
+Assignment Objectives
+Primary Goal
+Build a deep learning model that can:
+1. Input: Accept a chest X-ray image
+2. Output: Predict one or more of the 14 disease labels, OR output "No Finding"
+Outcomes
+By completing this assignment, you will:
+1. Data Preprocessing
+Load and preprocess medical images
+Handle multi-label data encodingImplement data augmentation for medical images
+2. Model Architecture
+Design or adapt CNN architectures for medical imaging
+Understand transfer learning with pre-trained models
+Implement multi-label classification heads
+3. Training Strategies
+Handle severe class imbalance
+Implement appropriate loss functions (e.g., Binary Cross-Entropy)
+Use proper validation strategies (patient-level splits)
+4. Evaluation
+Use appropriate metrics for multi-label classification
+Understand AUC-ROC for each class
+Interpret model predictions
+Technical Requirements
+Recommended Approach
+1. Data Loading
+Use pandas  to read labels.csv
+Use PIL  or cv2  to load images
+Implement a custom Dataset  class (PyTorch)
+2. Preprocessing
+Resize images to a standard size (e.g., 224x224 or 256x256)
+Normalize pixel values
+Apply appropriate augmentations (rotation, brightness adjustments)
+3. Model Architecture Suggestions
+Transfer Learning (Recommended): ResNet, DenseNet, EfficientNet pre-trained on
+ImageNet
+Custom CNN architecture
+4. Training Configuration
+Loss: Binary Cross-Entropy (for multi-label)
+Optimizer: Adam or SGD with momentum
+Learning rate scheduling
+Early stopping based on validation performance
+5. Data Split Guidelines
+Important: Split by Patient ID, not by image
+All images from the same patient must be in the same split
+This prevents data leakage from the same patient appearing in train and test sets
+Evaluation MetricsYour model will be evaluated on:
+Metric Description
+AUC-ROC Area Under ROC Curve (per class and mean)
+F1-Score Harmonic mean of precision and recall
+Precision True positives / (True positives + False positives)
+Recall True positives / (True positives + False negatives)
+Important Considerations
+Medical Image Characteristics
+X-ray images have different characteristics than natural images
+Subtle differences may indicate disease presence
+View position (PA vs AP) affects image appearance
+Images are grayscale with high dynamic range
+Known Limitations
+1. Labels are NLP-extracted with ~90% accuracy (some noise expected)
+2. Multi-label nature makes evaluation more complex
+3. Class imbalance is severe for some conditions
+Getting Started
+Step 1: Explore the Data
+import pandas as pd
+import matplotlib.pyplot as plt
+from PIL import Image
+# Load labels
+df = pd.read_csv('labels.csv')
+print(df.head())
+print(df['Finding Labels'].value_counts())
+# View a sample image
+img = Image.open('images/00000001_000.png')
+plt.imshow(img, cmap='gray')
+plt.title(df[df['Image Index'] == '00000001_000.png']['Finding Labels'].values[0])
+plt.show()
+Step 2: Prepare Multi-Label Encoding
+from sklearn.preprocessing import MultiLabelBinarizer
+# Split labels and encodedf['labels_list'] = df['Finding Labels'].str.split('|')
+mlb = MultiLabelBinarizer()
+labels_encoded = mlb.fit_transform(df['labels_list'])
+print("Classes:", mlb.classes_)
+Step 3: Create Train/Validation Split by Patient
+from sklearn.model_selection import train_test_split
+# Get unique patients
+patients = df['Patient ID'].unique()
+train_patients, val_patients = train_test_split(patients, test_size=0.2, 
+random_state=42)
+train_df = df[df['Patient ID'].isin(train_patients)]
+val_df = df[df['Patient ID'].isin(val_patients)]
+Resources
+Useful Libraries
+PyTorch: torchvision.models  for pre-trained models
+albumentations  for image augmentation
+scikit-learn  for metrics and splitting

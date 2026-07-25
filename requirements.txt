@@ -1,0 +1,10 @@
+Flask==3.0.2
+twilio==9.0.0
+torch
+torchvision
+pandas
+pillow
+scikit-learn
+numpy
+tqdm
+requests
