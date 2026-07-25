@@ -1,4 +1,82 @@
+# Environment variables and secrets
 .env
-__MACOSX
-__pycache__
-.venv
+.env.local
+.env.*.local
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging
+*.egg-info/
+*.egg
+dist/
+build/
+pip-wheel-metadata/
+
+# PyTorch model files (large files - use Git LFS instead)
+*.pth
+*.pt
+*.bin
+*.safetensors
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+__MACOSX/
+
+# Log files
+*.log
+logs/
+
+# Downloaded/generated images and assets
+downloaded_image.jpg
+images/
+pdfs/
+
+# ML/DL specific
+wandb/
+mlruns/
+.lightning/
+checkpoints/
+*.ckpt
+
+# Distribution / packaging
+*.whl
+*.tar.gz
+
+# Misc
+.local/
+*.pot
+*.mo
